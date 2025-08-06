@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: #1b3a1a;
+}
+
+.overlay {
+  background-color: rgba(27, 58, 26, 0.75);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+header {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+header .logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header .logo svg {
+  width: 24px;
+  height: 24px;
+  fill: #a3d18a;
+}
+
+header .actions {
+  display: flex;
+  gap: 10px;
+}
+
+header button {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.back-btn {
+  background-color: #2f6f2f;
+}
+
+.logout-btn {
+  background-color: #c0392b;
+}
+
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+}
+
+main {
+  width: 100%;
+  max-width: 900px;
+  background-color: rgba(255, 255, 255, 0.2); /* make transparent */
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #1b3a1a;
+}
+
+.notification-header {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.notification-subtitle {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #2f6f2f;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 8px;
+}
+
+.air-quality-level {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.air-quality-status {
+  margin-top: 30px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #2f6f2f;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  font-weight: 600;
+  color: #2f6f2f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: box-shadow 0.3s ease;
+}
+
+@keyframes greenGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px #2f6f2f;
+  }
+  50% {
+    box-shadow: 0 0 16px 6px #2f6f2f;
+  }
+}
+
+.metric-card:hover {
+  animation: greenGlow 1.5s infinite alternate;
+}
+
+/* Remove animation from air-quality-level card */
+.air-quality-level:hover {
+  animation: none !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.metric-icon {
+  width: 36px;
+  height: 36px;
+  fill: #2f6f2f;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+}
+
+.metric-value {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 600px) {
+  main {
+    max-width: 100%;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: #a3d18a;
+}
+
+body.dark-mode .overlay {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+body.dark-mode main {
+  background-color: rgba(40, 40, 40, 0.8);
+  color: #a3d18a;
+}
+
+body.dark-mode header {
+  color: #a3d18a;
+}
+
+body.dark-mode header .logo svg {
+  fill: #a3d18a;
+}
+
+body.dark-mode header button.back-btn {
+  background-color: #1b4d1b;
+}
+
+body.dark-mode header button.logout-btn {
+  background-color: #7a1f1f;
+}
+
+body.dark-mode .notification-subtitle {
+  color: #7fbf7f;
+}
+
+body.dark-mode .air-quality-level {
+  background: #2a2a2a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .metric-card {
+  background: #2a2a2a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  color: #a3d18a;
+}
+
+body.dark-mode .metric-icon {
+  fill: #a3d18a;
+}
